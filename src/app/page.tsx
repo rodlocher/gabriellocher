@@ -24,6 +24,8 @@ import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { RandomTestimonialsGrid } from "@/components/TestimonialsGrid";
 
+export const revalidate = 60;
+
 export default async function HomePage() {
   const faqSchema = getHomeFaqJsonLd();
   const [{ items: allTestimonials }, siteVideos] = await Promise.all([

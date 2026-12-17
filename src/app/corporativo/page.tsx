@@ -24,6 +24,8 @@ import {
   getTestimonials,
 } from "@/lib/testimonials";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Cantor e Banda para Eventos Corporativos e Confraternizações",
   description:

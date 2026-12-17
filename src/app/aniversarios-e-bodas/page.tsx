@@ -12,6 +12,8 @@ import {
   getTestimonials,
 } from "@/lib/testimonials";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Cantor e Banda para Aniversários Adultos (40, 50, 60, 70 e 80 anos) e Bodas",
   description:

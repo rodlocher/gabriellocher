@@ -8,6 +8,8 @@ import { SITE_CONFIG } from "@/data/site";
 import { getBreadcrumbJsonLd } from "@/lib/schema";
 import { getTestimonials } from "@/lib/testimonials";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Depoimentos de Clientes — Casamentos, Corporativo e Celebrações",
   description:

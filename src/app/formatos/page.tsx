@@ -9,6 +9,8 @@ import { FORMATS_FAQS, SHOW_FORMATS, SITE_CONFIG } from "@/data/site";
 import { getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/schema";
 import { getTestimonials } from "@/lib/testimonials";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Formatos de Show — Solo, Duo Acústico, Four Jazz e Banda",
   description:
