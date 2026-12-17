@@ -17,8 +17,9 @@ export async function getSiteVideos(): Promise<SiteVideosMap> {
   if (!endpoint) return {};
 
   try {
+    const isDev = process.env.NODE_ENV === "development";
     const response = await fetch(endpoint, {
-      next: { revalidate: 300 },
+      ...(isDev ? { cache: "no-store" } : { next: { revalidate: 60 } }),
       redirect: "follow",
     });
 

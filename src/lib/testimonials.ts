@@ -56,8 +56,9 @@ export async function getTestimonials(): Promise<{
   }
 
   try {
+    const isDev = process.env.NODE_ENV === "development";
     const response = await fetch(endpoint, {
-      next: { revalidate: 300 }, // Revalida a cada 5 minutos no servidor (ISR)
+      ...(isDev ? { cache: "no-store" } : { next: { revalidate: 60 } }),
       redirect: "follow",
     });
 
