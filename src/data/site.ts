@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "O Novo Crooner Brasileiro",
   url: "https://www.gabriellocher.com.br",
   locale: "pt_BR",
-  coverage: "Atendemos todo o Brasil",
+  coverage: "Shows em todo o Brasil",
   baseCity: "Ribeirão Preto, SP",
   // Substituir pelos contatos oficiais na Fase 3/5
   whatsappNumber: "5516999999999",

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Globe2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { BrazilMapIcon } from "@/components/BrazilMapIcon";
 import { SITE_CONFIG } from "@/data/site";
 
 type PageHeroProps = {
@@ -66,7 +67,7 @@ export function PageHero({
         <div className="max-w-3xl">
           {showNationalBadge && (
             <div className="mb-5 inline-flex items-center gap-2 rounded-[2px] border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium tracking-[0.18em] text-gold-light uppercase">
-              <Globe2 className="h-3.5 w-3.5" />
+              <BrazilMapIcon className="h-4 w-4 shrink-0" />
               <span>{SITE_CONFIG.coverage}</span>
             </div>
           )}

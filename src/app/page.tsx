@@ -3,13 +3,13 @@ import Link from "next/link";
 import {
   ArrowRight,
   Clock,
-  Globe2,
   GraduationCap,
   Music2,
   Play,
   Sparkles,
   Users,
 } from "lucide-react";
+import { BrazilMapIcon } from "@/components/BrazilMapIcon";
 import {
   buildWhatsAppUrl,
   EVENT_TYPES,
@@ -122,7 +122,7 @@ export default async function HomePage() {
         <div className="relative mx-auto flex min-h-[600px] max-w-7xl items-center px-4 py-20 sm:px-6 md:min-h-[660px] md:py-28 lg:min-h-[700px] lg:px-8">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-[2px] border border-gold/45 bg-stage/60 px-4 py-1.5 text-xs font-medium tracking-[0.18em] text-gold-light uppercase backdrop-blur-xs">
-              <Globe2 className="h-3.5 w-3.5" />
+              <BrazilMapIcon className="h-4 w-4 shrink-0" />
               <span>{SITE_CONFIG.coverage}</span>
             </div>
 
@@ -191,10 +191,10 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Globe2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+              <BrazilMapIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
               <div>
                 <p className="text-sm font-semibold text-ivory">Atuação nacional</p>
-                <p className="text-xs text-ivory/60">Atendemos eventos em todo o Brasil</p>
+                <p className="text-xs text-ivory/60">Shows em todo o Brasil</p>
               </div>
             </div>
           </div>
@@ -517,7 +517,8 @@ export default async function HomePage() {
 
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 rounded-[2px] border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-medium tracking-[0.18em] text-gold-light uppercase">
-            {SITE_CONFIG.coverage}
+            <BrazilMapIcon className="h-4 w-4 shrink-0" />
+            <span>{SITE_CONFIG.coverage}</span>
           </span>
 
           <h2 className="mt-6 font-serif text-4xl font-medium leading-tight text-ivory sm:text-5xl">

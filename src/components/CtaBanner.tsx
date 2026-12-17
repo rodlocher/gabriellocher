@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BrazilMapIcon } from "@/components/BrazilMapIcon";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site";
 
 type CtaBannerProps = {
@@ -28,7 +29,8 @@ export function CtaBanner({
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <span className="inline-flex items-center gap-2 rounded-[2px] border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-medium tracking-[0.18em] text-gold-light uppercase">
-          {SITE_CONFIG.coverage}
+          <BrazilMapIcon className="h-4 w-4 shrink-0" />
+          <span>{SITE_CONFIG.coverage}</span>
         </span>
 
         <h2 className="mt-6 font-serif text-4xl font-medium leading-tight text-ivory sm:text-5xl">

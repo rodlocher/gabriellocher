@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { BrazilMapIcon } from "@/components/BrazilMapIcon";
 import { FOOTER_LINKS, SITE_CONFIG } from "@/data/site";
 
 export function Footer() {
@@ -32,8 +33,8 @@ export function Footer() {
               corporativos, aniversários adultos e bodas.
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-[2px] border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-gold-light">
-              <MapPin className="h-3.5 w-3.5" />
+            <div className="mt-6 inline-flex items-center gap-2 rounded-[2px] border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-gold-light uppercase">
+              <BrazilMapIcon className="h-4 w-4 shrink-0" />
               <span>{SITE_CONFIG.coverage}</span>
             </div>
           </div>
