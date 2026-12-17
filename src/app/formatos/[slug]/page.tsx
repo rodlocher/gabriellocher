@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { CtaBanner } from "@/components/CtaBanner";
 import {
   buildWhatsAppUrl,
@@ -22,6 +23,7 @@ import {
   SITE_CONFIG,
 } from "@/data/site";
 import { getBreadcrumbJsonLd, getServiceJsonLd } from "@/lib/schema";
+import { getSiteVideos } from "@/lib/videos";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -50,6 +52,13 @@ export default async function FormatDetailPage({ params }: PageProps) {
   if (!format) {
     notFound();
   }
+
+  const siteVideos = await getSiteVideos();
+  const sheetMedia = siteVideos[format.slug];
+  const videoUrl = sheetMedia?.url_video;
+  const spotifyUrl = sheetMedia?.playlist_spotify || format.spotifyUrl;
+  const youtubePlaylistUrl =
+    sheetMedia?.playlist_youtube || format.youtubePlaylistUrl;
 
   const otherFormats = SHOW_FORMATS.filter((f) => f.slug !== format.slug);
   const whatsappMsg = `Olá! Vi o formato "${format.name}" no site do Gabriel Locher e gostaria de solicitar um orçamento para meu evento.`;
@@ -189,12 +198,12 @@ export default async function FormatDetailPage({ params }: PageProps) {
           </div>
 
           <div className="mt-10">
-            <MediaPlaceholder
-              kind="video"
-              aspect="16:9"
+            <VideoEmbed
+              url={videoUrl}
+              title={`Gabriel Locher — Formato ${format.name}`}
+              placeholderLabel={`Vídeo — ${format.name}`}
+              placeholderNote={format.videoNote}
               theme="dark"
-              label={`Vídeo — ${format.name}`}
-              note={format.videoNote}
             />
           </div>
         </div>
@@ -254,7 +263,7 @@ export default async function FormatDetailPage({ params }: PageProps) {
                   formato.
                 </p>
                 <a
-                  href={format.spotifyUrl}
+                  href={spotifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-dourado mt-5 inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-xs tracking-wider uppercase"
@@ -284,7 +293,7 @@ export default async function FormatDetailPage({ params }: PageProps) {
                   palco.
                 </p>
                 <a
-                  href={format.youtubePlaylistUrl}
+                  href={youtubePlaylistUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-dourado mt-5 inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-xs tracking-wider uppercase"

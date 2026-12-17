@@ -19,12 +19,18 @@ import {
 } from "@/data/site";
 import { getHomeFaqJsonLd } from "@/lib/schema";
 import { getTestimonials } from "@/lib/testimonials";
+import { getSiteVideos } from "@/lib/videos";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { RandomTestimonialsGrid } from "@/components/TestimonialsGrid";
 
 export default async function HomePage() {
   const faqSchema = getHomeFaqJsonLd();
-  const { items: allTestimonials } = await getTestimonials();
+  const [{ items: allTestimonials }, siteVideos] = await Promise.all([
+    getTestimonials(),
+    getSiteVideos(),
+  ]);
+  const homeVideoUrl = siteVideos["home"]?.url_video;
   const featuredTestimonials = allTestimonials.filter((item) => item.destaque_home);
   const homeTestimonials =
     featuredTestimonials.length > 0 ? featuredTestimonials : allTestimonials;
@@ -271,12 +277,12 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10">
-            <MediaPlaceholder
-              kind="video"
-              aspect="16:9"
+            <VideoEmbed
+              url={homeVideoUrl}
+              title="Gabriel Locher — O Novo Crooner Brasileiro ao vivo"
+              placeholderLabel="Vídeo Principal de Impacto (YouTube / Vimeo)"
+              placeholderNote="Estreia com o vídeo atual do Gabriel e recebe o novo vídeo oficial de 'De Volta aos Grandes Bailes' assim que a edição finalizar."
               theme="dark"
-              label="Vídeo Principal de Impacto (YouTube / Vimeo)"
-              note="Estreia com o vídeo atual do Gabriel e recebe o novo vídeo oficial de 'De Volta aos Grandes Bailes' assim que a edição finalizar."
             />
           </div>
         </div>
