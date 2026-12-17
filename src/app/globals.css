@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-stage: #0c0c0f;
+  --color-stage-elevated: #141419;
+  --color-stage-border: #25252d;
+
+  --color-ivory: #faf8f4;
+  --color-linen: #f2ede4;
+  --color-ink: #16161b;
+  --color-ink-muted: #5a564f;
+
+  --color-gold: #c8a258;
+  --color-gold-light: #dfbe7a;
+  --color-gold-dark: #94712d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background-color: rgba(200, 162, 88, 0.28);
+  color: inherit;
+}
+
+.btn-dourado {
+  background: linear-gradient(125deg, #a68238 0%, #d4b46a 46%, #c39d4e 72%, #9a762f 100%);
+  color: #14110a;
+  border: 1px solid rgba(236, 214, 159, 0.55);
+  box-shadow:
+    0 4px 14px rgba(166, 130, 56, 0.22),
+    inset 0 1px 0 rgba(255, 245, 214, 0.35);
+  font-weight: 600;
+  transition: filter 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-dourado:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    0 7px 20px rgba(184, 146, 68, 0.32),
+    inset 0 1px 0 rgba(255, 245, 214, 0.45);
+}
+
+.btn-dourado-outline {
+  background: rgba(197, 160, 82, 0.08);
+  color: #e5cc8e;
+  border: 1px solid rgba(212, 180, 106, 0.55);
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-dourado-outline:hover {
+  background: linear-gradient(125deg, #a68238 0%, #d4b46a 46%, #c39d4e 72%, #9a762f 100%);
+  color: #14110a;
+  border-color: rgba(236, 214, 159, 0.65);
+  box-shadow:
+    0 6px 18px rgba(166, 130, 56, 0.26),
+    inset 0 1px 0 rgba(255, 245, 214, 0.35);
+  transform: translateY(-1px);
+}
