@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/data/guides";
 import { SHOW_FORMATS, SITE_CONFIG } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -49,6 +50,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${SITE_CONFIG.url}/guias`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${SITE_CONFIG.url}/privacidade`,
       lastModified: now,
       changeFrequency: "yearly",
@@ -63,5 +70,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...formatRoutes];
+  const guideRoutes: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
+    url: `${SITE_CONFIG.url}/guias/${guide.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...formatRoutes, ...guideRoutes];
 }

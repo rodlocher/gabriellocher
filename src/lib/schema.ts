@@ -126,3 +126,28 @@ export function getBreadcrumbJsonLd(items: Array<{ name: string; path: string }>
     })),
   };
 }
+
+export function getArticleJsonLd(params: {
+  title: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: params.title,
+    description: params.description,
+    url: `${SITE_CONFIG.url}${params.path}`,
+    inLanguage: "pt-BR",
+    author: {
+      "@id": `${SITE_CONFIG.url}/#artist`,
+    },
+    publisher: {
+      "@id": `${SITE_CONFIG.url}/#artist`,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.url}${params.path}`,
+    },
+  };
+}
