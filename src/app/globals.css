@@ -43,7 +43,26 @@ h4,
   color: inherit;
 }
 
+@keyframes btn-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
 .btn-dourado {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(125deg, #a68238 0%, #d4b46a 46%, #c39d4e 72%, #9a762f 100%);
   color: #14110a;
   border: 1px solid rgba(236, 214, 159, 0.55);
@@ -52,6 +71,29 @@ h4,
     inset 0 1px 0 rgba(255, 245, 214, 0.35);
   font-weight: 600;
   transition: filter 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-dourado::before,
+.btn-dourado-outline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 250, 232, 0) 0%,
+    rgba(255, 250, 232, 0.48) 50%,
+    rgba(255, 250, 232, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-25deg);
+  pointer-events: none;
+}
+
+.btn-dourado:hover::before,
+.btn-dourado-outline:hover::before {
+  animation: btn-sheen 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .btn-dourado:hover {
@@ -63,6 +105,8 @@ h4,
 }
 
 .btn-dourado-outline {
+  position: relative;
+  overflow: hidden;
   background: rgba(197, 160, 82, 0.08);
   color: #e5cc8e;
   border: 1px solid rgba(212, 180, 106, 0.55);
