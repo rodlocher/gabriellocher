@@ -7,7 +7,6 @@ import {
   GraduationCap,
   Music2,
   Play,
-  Quote,
   Sparkles,
   Users,
 } from "lucide-react";
@@ -15,15 +14,21 @@ import {
   buildWhatsAppUrl,
   EVENT_TYPES,
   HOME_FAQS,
-  HOME_TESTIMONIALS,
   SHOW_FORMATS,
   SITE_CONFIG,
 } from "@/data/site";
 import { getHomeFaqJsonLd } from "@/lib/schema";
+import { getTestimonials } from "@/lib/testimonials";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { RandomTestimonialsGrid } from "@/components/TestimonialsGrid";
 
-export default function HomePage() {
+export default async function HomePage() {
   const faqSchema = getHomeFaqJsonLd();
+  const { items: allTestimonials } = await getTestimonials();
+  const featuredTestimonials = allTestimonials.filter((item) => item.destaque_home);
+  const homeTestimonials =
+    featuredTestimonials.length > 0 ? featuredTestimonials : allTestimonials;
+
   const whatsappHref = buildWhatsAppUrl(
     "Olá! Visitei o site do Gabriel Locher e gostaria de solicitar uma proposta para meu evento."
   );
@@ -458,30 +463,8 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {HOME_TESTIMONIALS.map((item, idx) => (
-              <figure
-                key={idx}
-                className="flex flex-col justify-between rounded-[3px] border border-ink/10 bg-white p-7"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <Quote className="h-6 w-6 text-gold-dark/60" />
-                    <span className="rounded-[2px] bg-linen px-3 py-1 text-[11px] font-medium text-ink-muted">
-                      {item.category}
-                    </span>
-                  </div>
-                  <blockquote className="mt-5 text-sm leading-relaxed text-ink-muted">
-                    “{item.quote}”
-                  </blockquote>
-                </div>
-
-                <figcaption className="mt-6 border-t border-ink/8 pt-4">
-                  <p className="text-sm font-semibold text-ink">{item.author}</p>
-                  <p className="text-xs text-ink-muted">{item.context}</p>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-12">
+            <RandomTestimonialsGrid items={homeTestimonials} count={3} />
           </div>
         </div>
       </section>

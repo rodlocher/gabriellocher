@@ -21,7 +21,14 @@ export function getGlobalJsonLd() {
         url: SITE_CONFIG.url,
         description:
           "Gabriel Locher, O Novo Crooner Brasileiro. Formado em Música pela USP, apresenta shows de clássicos elegantes que começam leves no receptivo e evoluem até a pista de dança, em quatro formatos musicais para eventos em todo o Brasil.",
-        genre: ["Crooner", "Jazz", "Classic Pop", "Big Band", "MPB Clássica", "Música para Eventos"],
+        genre: [
+          "Crooner",
+          "Jazz",
+          "Classic Pop",
+          "Big Band",
+          "MPB Clássica",
+          "Música para Eventos",
+        ],
         areaServed: {
           "@type": "Country",
           name: "Brasil",
@@ -63,17 +70,59 @@ export function getGlobalJsonLd() {
   };
 }
 
-export function getHomeFaqJsonLd() {
+export function getFaqJsonLd(
+  faqs: ReadonlyArray<{ question: string; answer: string }>
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: HOME_FAQS.map((item) => ({
+    mainEntity: faqs.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
         text: item.answer,
       },
+    })),
+  };
+}
+
+export function getHomeFaqJsonLd() {
+  return getFaqJsonLd(HOME_FAQS);
+}
+
+export function getServiceJsonLd(params: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: params.name,
+    description: params.description,
+    serviceType: params.serviceType,
+    url: `${SITE_CONFIG.url}${params.path}`,
+    provider: {
+      "@id": `${SITE_CONFIG.url}/#artist`,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "Brasil",
+    },
+  };
+}
+
+export function getBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_CONFIG.url}${item.path}`,
     })),
   };
 }
