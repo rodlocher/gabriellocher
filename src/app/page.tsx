@@ -125,9 +125,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/88 drop-shadow-[0_1px_10px_rgba(0,0,0,0.75)] sm:text-lg">
-              Um show pensado para acompanhar o ritmo da celebração do início ao fim:
+              Voz marcante, arranjos clássicos e condução impecável do início ao fim:
               começa suave na chegada dos convidados, aquece o jantar, cresce em energia
-              e termina com a pista cheia para a próxima atração.
+              e entrega a pista cheia para a próxima atração.
             </p>
 
             <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
