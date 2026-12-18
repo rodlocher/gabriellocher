@@ -263,7 +263,7 @@ export default async function CorporativoPage() {
             </Link>
           </div>
 
-          <RandomTestimonialsGrid items={corporateTestimonials} count={3} />
+          <RandomTestimonialsGrid items={corporateTestimonials} count={4} />
         </div>
       </section>
 

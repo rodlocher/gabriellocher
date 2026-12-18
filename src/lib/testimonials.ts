@@ -111,5 +111,5 @@ export function filterTestimonialsByCategory(
     const ctx = item.contexto.toLowerCase();
     return lowerKeywords.some((kw) => cat.includes(kw) || ctx.includes(kw));
   });
-  return matched.length > 0 ? matched : items;
+  return matched.length >= 4 ? matched : items;
 }

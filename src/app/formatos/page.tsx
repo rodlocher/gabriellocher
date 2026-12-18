@@ -263,7 +263,7 @@ export default async function FormatosPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <RandomTestimonialsGrid items={items} count={3} />
+          <RandomTestimonialsGrid items={items} count={4} />
         </div>
       </section>
 

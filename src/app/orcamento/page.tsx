@@ -3,9 +3,12 @@ import { Suspense } from "react";
 import { CheckCircle2, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { QuoteForm } from "@/components/QuoteForm";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { BrazilMapIcon } from "@/components/BrazilMapIcon";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site";
 import { getBreadcrumbJsonLd } from "@/lib/schema";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Pedir Orçamento — Proposta Sob Medida para seu Evento",
@@ -131,6 +134,13 @@ export default function OrcamentoPage() {
           </aside>
         </div>
       </section>
+
+      <TestimonialsSection
+        eyebrow="Prova social"
+        title="Veja o que dizem quem já contratou Gabriel Locher."
+        background="linen"
+        borderTop
+      />
     </>
   );
 }

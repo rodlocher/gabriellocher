@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { SITE_CONFIG } from "@/data/site";
 import { getBreadcrumbJsonLd } from "@/lib/schema";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
@@ -106,6 +109,13 @@ export default function PrivacidadePage() {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection
+        eyebrow="Quem já contratou"
+        title="A experiência nas palavras de noivos, empresas e famílias."
+        background="linen"
+        borderTop
+      />
     </>
   );
 }

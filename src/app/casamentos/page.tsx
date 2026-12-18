@@ -285,7 +285,7 @@ export default async function CasamentosPage() {
             </Link>
           </div>
 
-          <RandomTestimonialsGrid items={weddingTestimonials} count={3} />
+          <RandomTestimonialsGrid items={weddingTestimonials} count={4} />
         </div>
       </section>
 

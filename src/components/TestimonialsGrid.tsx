@@ -21,14 +21,14 @@ export function TestimonialCard({ item }: TestimonialCardProps) {
   const isGoogle = item.origem.toLowerCase().includes("google");
 
   return (
-    <figure className="flex flex-col justify-between rounded-[3px] border border-ink/10 bg-white p-7 transition-colors hover:border-gold-dark/40">
+    <figure className="flex flex-col justify-between rounded-[3px] border border-ink/10 bg-white p-5 transition-colors hover:border-gold-dark/40">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <Quote className="h-6 w-6 text-gold-dark/60" />
-          <div className="flex items-center gap-2">
+          <Quote className="h-5 w-5 shrink-0 text-gold-dark/60" />
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
             {item.origem && (
               <span
-                className={`rounded-[2px] px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase ${
+                className={`rounded-[2px] px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase ${
                   isGoogle
                     ? "bg-gold/15 text-gold-dark"
                     : "bg-linen text-ink-muted"
@@ -37,7 +37,7 @@ export function TestimonialCard({ item }: TestimonialCardProps) {
                 {isGoogle ? "Google" : item.origem}
               </span>
             )}
-            <span className="rounded-[2px] bg-linen px-2.5 py-1 text-[10px] font-medium text-ink-muted">
+            <span className="rounded-[2px] bg-linen px-2 py-0.5 text-[10px] font-medium text-ink-muted">
               {item.categoria}
             </span>
           </div>
@@ -45,13 +45,13 @@ export function TestimonialCard({ item }: TestimonialCardProps) {
 
         {item.estrelas > 0 && (
           <div
-            className="mt-4 flex items-center gap-0.5 text-gold-dark"
+            className="mt-3 flex items-center gap-0.5 text-gold-dark"
             aria-label={`${item.estrelas} de 5 estrelas`}
           >
             {Array.from({ length: 5 }).map((_, idx) => (
               <Star
                 key={idx}
-                className={`h-3.5 w-3.5 ${
+                className={`h-3 w-3 ${
                   idx < item.estrelas ? "fill-current" : "opacity-25"
                 }`}
               />
@@ -59,23 +59,25 @@ export function TestimonialCard({ item }: TestimonialCardProps) {
           </div>
         )}
 
-        <blockquote className="mt-4 text-sm leading-relaxed text-ink-muted">
+        <blockquote className="mt-3 text-[13px] leading-relaxed text-ink-muted">
           “{item.depoimento}”
         </blockquote>
       </div>
 
-      <figcaption className="mt-6 flex items-center gap-3 border-t border-ink/8 pt-4">
+      <figcaption className="mt-5 flex items-center gap-2.5 border-t border-ink/8 pt-3.5">
         {item.foto_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={item.foto_url}
             alt={item.autor}
-            className="h-10 w-10 rounded-[2px] border border-ink/10 object-cover"
+            className="h-9 w-9 shrink-0 rounded-[2px] border border-ink/10 object-cover"
           />
         ) : null}
-        <div>
-          <p className="text-sm font-semibold text-ink">{item.autor}</p>
-          {item.contexto && <p className="text-xs text-ink-muted">{item.contexto}</p>}
+        <div className="min-w-0">
+          <p className="truncate text-xs font-semibold text-ink">{item.autor}</p>
+          {item.contexto && (
+            <p className="truncate text-[11px] text-ink-muted">{item.contexto}</p>
+          )}
         </div>
       </figcaption>
     </figure>
@@ -88,12 +90,12 @@ type RandomTestimonialsGridProps = {
 };
 
 /**
- * Exibe até `count` depoimentos. Se houver mais depoimentos elegíveis que `count`,
- * sorteia os exibidos a cada carregamento no navegador (evitando hydration mismatch).
+ * Exibe até `count` depoimentos (padrão: 4). Se houver mais depoimentos elegíveis
+ * que `count`, sorteia os exibidos a cada carregamento no navegador.
  */
 export function RandomTestimonialsGrid({
   items,
-  count = 3,
+  count = 4,
 }: RandomTestimonialsGridProps) {
   const initialSlice = useMemo(() => items.slice(0, count), [items, count]);
   const [displayed, setDisplayed] = useState<TestimonialItem[]>(initialSlice);
@@ -107,7 +109,7 @@ export function RandomTestimonialsGrid({
   }, [items, count]);
 
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {displayed.map((item) => (
         <TestimonialCard key={item.id} item={item} />
       ))}
@@ -158,7 +160,7 @@ export function TestimonialsCatalog({ items }: TestimonialsCatalogProps) {
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {filtered.map((item) => (
           <TestimonialCard key={item.id} item={item} />
         ))}

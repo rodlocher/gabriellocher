@@ -15,6 +15,7 @@ import {
 import { PageHero } from "@/components/PageHero";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { VideoEmbed } from "@/components/VideoEmbed";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import {
   buildWhatsAppUrl,
@@ -338,6 +339,13 @@ export default async function FormatDetailPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection
+        eyebrow="Depoimentos"
+        title="O que dizem quem já contratou."
+        background="ivory"
+        borderTop
+      />
 
       <CtaBanner
         title={`Quer levar o formato ${format.name} para o seu evento?`}

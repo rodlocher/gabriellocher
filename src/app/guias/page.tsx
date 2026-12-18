@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { GUIDES } from "@/data/guides";
 import { SITE_CONFIG } from "@/data/site";
 import { getBreadcrumbJsonLd } from "@/lib/schema";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Guias de Contratação — Música ao Vivo para Casamentos e Eventos",
@@ -79,6 +82,13 @@ export default function GuiasIndexPage() {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection
+        eyebrow="Quem já contratou"
+        title="A experiência nas palavras de noivos, empresas e famílias."
+        background="linen"
+        borderTop
+      />
 
       <CtaBanner
         title="Prefere conversar diretamente sobre o seu evento?"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { getGuideBySlug, GUIDES } from "@/data/guides";
 import { SITE_CONFIG } from "@/data/site";
@@ -11,6 +12,8 @@ import {
   getBreadcrumbJsonLd,
   getFaqJsonLd,
 } from "@/lib/schema";
+
+export const revalidate = 60;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -228,6 +231,13 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      <TestimonialsSection
+        eyebrow="Quem já contratou"
+        title="O que dizem quem viveu essa experiência."
+        background="ivory"
+        borderTop
+      />
 
       <CtaBanner />
     </>

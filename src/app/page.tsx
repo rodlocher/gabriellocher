@@ -472,7 +472,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-12">
-            <RandomTestimonialsGrid items={homeTestimonials} count={3} />
+            <RandomTestimonialsGrid items={homeTestimonials} count={4} />
           </div>
         </div>
       </section>

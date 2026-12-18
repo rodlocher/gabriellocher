@@ -211,7 +211,7 @@ export default async function AniversariosEBodasPage() {
             </Link>
           </div>
 
-          <RandomTestimonialsGrid items={familyTestimonials} count={3} />
+          <RandomTestimonialsGrid items={familyTestimonials} count={4} />
         </div>
       </section>
 

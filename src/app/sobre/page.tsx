@@ -12,9 +12,12 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { SITE_CONFIG } from "@/data/site";
 import { getBreadcrumbJsonLd } from "@/lib/schema";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Sobre Gabriel Locher — O Novo Crooner Brasileiro",
@@ -252,6 +255,13 @@ export default function SobrePage() {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection
+        eyebrow="Quem já contratou"
+        title="O reconhecimento de noivos, empresas e famílias."
+        background="ivory"
+        borderTop
+      />
 
       <CtaBanner
         title="Quer conhecer qual formato se encaixa melhor no seu evento?"

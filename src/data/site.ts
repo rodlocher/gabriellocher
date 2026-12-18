@@ -279,6 +279,13 @@ export const HOME_TESTIMONIALS = [
     context: "Aniversário / Bodas • Cidade/UF",
     category: "Aniversário e Bodas",
   },
+  {
+    quote:
+      "[Espaço reservado para quarto depoimento real aprovado — ex.: assessoria de eventos destacando pontualidade, organização e pista cheia.]",
+    author: "Assessoria de Eventos (a aprovar)",
+    context: "Casamento • Cidade/UF",
+    category: "Casamento",
+  },
 ] as const;
 
 export const HOME_FAQS = [
